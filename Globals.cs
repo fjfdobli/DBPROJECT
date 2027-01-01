@@ -65,15 +65,22 @@ namespace DBPROJECT
             else
                 gdbDatabaseName =  "ROYTEKDB";
 
-            gdbUser ="DEMOUSER";
-            gdbPassword= "Demo123";
+            // Credentials never live in the code; without them, use Windows sign-in.
+            gdbUser = Environment.GetEnvironmentVariable("DBPROJECT_DB_USER") ?? "";
+            gdbPassword = Environment.GetEnvironmentVariable("DBPROJECT_DB_PASSWORD") ?? "";
             gdbPort= "";
-            
-            Globals.gsqlConnstr = 
-                   @"Server="+Globals.gdbServerName+";"+
-                   @"Database="+Globals.gdbDatabaseName+";"+
-                  "User ID="+Globals.gdbUser+";"+
-                  "Password="+Globals.gdbPassword;
+
+            SqlConnectionStringBuilder conn = new SqlConnectionStringBuilder();
+            conn.DataSource = Globals.gdbServerName;
+            conn.InitialCatalog = Globals.gdbDatabaseName;
+            if (gdbUser != "")
+            {
+                conn.UserID = gdbUser;
+                conn.Password = gdbPassword;
+            }
+            else
+                conn.IntegratedSecurity = true;
+            Globals.gsqlConnstr = conn.ConnectionString;
             Globals.gUserHasLoggedin = false;
         }
 

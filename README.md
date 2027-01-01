@@ -21,7 +21,7 @@ A Windows Forms desktop app in C# that manages users and customers stored in a M
 
 1. Use Windows with Visual Studio and the .NET Framework 4.7.2 developer pack installed.
 2. Open `DBPROJECT.sln` in Visual Studio.
-3. Prepare a SQL Server database. By default the app connects to the server `localhost` and the database `ROYTEKDB` with the SQL login set in `Globals.cs` (`glInitializeVariables`). To use another server or database, add `server` and `database` keys under `appSettings` in `App.config`.
+3. Prepare a SQL Server database. By default the app connects to the server `localhost` and the database `ROYTEKDB` with your Windows sign-in. To use a SQL Server login instead, set the environment variables `DBPROJECT_DB_USER` and `DBPROJECT_DB_PASSWORD` before you start Visual Studio. To use another server or database, add `server` and `database` keys under `appSettings` in `App.config`.
 4. The database schema is not in this repository. The app expects `users` and `customers` tables and these stored procedures: `spGetAllUsers`, `spusersAddEdit`, `spusersDelete`, `spGetUserProfile`, `spUpdateUser`, `spUpdateUserPwd`, `spGetUserEmail`, `spGetUserRoles`, `spGetAvailableRoles`, `spAssignUserRole`, `spUnAssignUserRole`, `spAssignAllUserRoles`, `spUnassignAllUserRoles`, `spClearUserPhoto`, `spUserMustChangePwd`, `spRemoveMustChangePwd`, `spGetAllCustomers`, `spCustomersAddEdit`, `spCustomersDelete`, `spGetCustomerProfile`, `spUpdateCustomer`.
 5. Press F5 to build and run. The app opens the main window and asks you to log in.
 
