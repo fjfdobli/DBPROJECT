@@ -285,13 +285,17 @@ namespace DBPROJECT
             {
                 String inRoles="", qrystr;
 
-                // stitch all roles together;
-                foreach(String r in roles )
+                SqlCommand cmd = new SqlCommand();
+                cmd.Connection = Globals.sqlconn;
+                cmd.Parameters.AddWithValue("@iduser", iduser);
+
+                // one parameter per role keeps role names out of the SQL text
+                for (int i = 0; i < roles.Length; i++)
                 {
-                    if (inRoles.Length == 0)
-                        inRoles += Globals.glQoutedSinglestr(r.ToUpper());
-                    else
-                        inRoles += "," + Globals.glQoutedSinglestr(r.ToUpper()); ;
+                    String pname = "@role" + i.ToString();
+                    if (inRoles.Length > 0) inRoles += ",";
+                    inRoles += pname;
+                    cmd.Parameters.AddWithValue(pname, roles[i].ToUpper());
                 }
 
                inRoles = "(" + inRoles + ")";
@@ -299,13 +303,11 @@ namespace DBPROJECT
                qrystr = "select ur.iduser,r.name "+
                      " from dbo.userroles ur left join dbo.roles r " +
                        " on ur.idrole = r.id " +
-                       " where ur.iduser = " + iduser.ToString() + " " +
+                       " where ur.iduser = @iduser " +
                        "and UPPER(r.name) in "+inRoles;
 
-                SqlCommand cmd = new SqlCommand();
-                cmd.Connection = Globals.sqlconn;
                 cmd.CommandText = qrystr;
-                                                                         
+
                 SqlDataReader reader = cmd.ExecuteReader();
 
                 if (reader.Read()) resultval = true;

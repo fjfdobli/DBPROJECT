@@ -182,10 +182,10 @@ namespace DBPROJECT
 
             if (Globals.glOpenSqlConn())
             {
-                String qrystr = "update users set photo=@img where id =" +
-                    this.iduser.ToString();
+                String qrystr = "update users set photo=@img where id=@id";
 
                 SqlCommand cmd = new SqlCommand(qrystr, Globals.sqlconn);
+                cmd.Parameters.AddWithValue("@id", this.iduser);
 
                 cmd.Parameters.Add("@img", SqlDbType.Image); //MySqlDbType.Blob
                 cmd.Parameters["@img"].Value = img;
