@@ -196,85 +196,25 @@ namespace DBPROJECT
         // convert a date into mysql date
         static public String glToMySqlDate(DateTime dt)
         {
-            String yy, mm, dd;
-
-            yy = DateTime.Parse(DateTime.Now.ToString()).Year.ToString();
-            mm = DateTime.Parse(DateTime.Now.ToString()).Month.ToString();
-            if (mm.Length<2) mm = "0" + mm;
-
-            dd = DateTime.Parse(DateTime.Now.ToString()).Day.ToString();
-            if (dd.Length < 2) dd = "0" + dd;
-
-            return yy.ToString() + "/" + mm.ToString() + "/" + dd.ToString()+" 00:00:00";
-
+            return dt.ToString("yyyy/MM/dd' 00:00:00'", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         // convert a date into mysql datetime
         static public String glToMySqlDateTime(DateTime dt)
         {
-            String yy, mm, dd, hh, nn, ss;
-
-            yy = DateTime.Parse(DateTime.Now.ToString()).Year.ToString();
-            mm = DateTime.Parse(DateTime.Now.ToString()).Month.ToString();
-            if (mm.Length < 2) mm = "0" + mm;
-
-            dd = DateTime.Parse(DateTime.Now.ToString()).Day.ToString();
-            if (dd.Length < 2) dd = "0" + dd;
-
-            hh = DateTime.Parse(DateTime.Now.ToString()).Hour.ToString();
-            if (hh.Length < 2) hh = "0" + hh;
-
-            nn = DateTime.Parse(DateTime.Now.ToString()).Minute.ToString();
-            if (nn.Length < 2) nn = "0" + nn;
-
-            ss = DateTime.Parse(DateTime.Now.ToString()).Second.ToString();
-            if (ss.Length < 2) ss = "0" + ss;
-
-            return yy.ToString() + "/" + mm.ToString() + "/" + dd.ToString() + " "
-                +hh.ToString()+":"+ nn.ToString()+":"+ss.ToString();
-
+            return dt.ToString("yyyy/MM/dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         // convert a date into MSSql date
         static public String glToMSSqlDate(DateTime dt)
         {
-            String yy, mm, dd;
-
-            yy = DateTime.Parse(DateTime.Now.ToString()).Year.ToString();
-            mm = DateTime.Parse(DateTime.Now.ToString()).Month.ToString();
-            if (mm.Length < 2) mm = "0" + mm;
-  
-            dd = DateTime.Parse(DateTime.Now.ToString()).Day.ToString();
-            if (dd.Length < 2) dd = "0" + dd;
-
-            return dd.ToString() + "/" + mm.ToString() + "/" + yy.ToString() + " 00:00:00";
-
+            return dt.ToString("dd/MM/yyyy' 00:00:00'", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         // convert a date into MSSql datetime
         static public String glToMSSqlDateTime(DateTime dt)
         {
-            String yy, mm, dd, hh, nn, ss;
-
-            yy = DateTime.Parse(DateTime.Now.ToString()).Year.ToString();
-            mm = DateTime.Parse(DateTime.Now.ToString()).Month.ToString();
-            if (mm.Length < 2) mm = "0" + mm;
-
-            dd = DateTime.Parse(DateTime.Now.ToString()).Day.ToString();
-            if (dd.Length < 2) dd = "0" + dd;
-
-            hh = DateTime.Parse(DateTime.Now.ToString()).Hour.ToString();
-            if (hh.Length < 2) hh = "0" + hh;
-
-            nn = DateTime.Parse(DateTime.Now.ToString()).Minute.ToString();
-            if (nn.Length < 2) nn = "0" + nn;
-
-            ss = DateTime.Parse(DateTime.Now.ToString()).Second.ToString();
-            if (ss.Length < 2) ss = "0" + ss;
-
-            return dd.ToString() + "/" + mm.ToString() + "/" + yy.ToString() + " "
-                + hh.ToString() + ":" + nn.ToString() + ":" + ss.ToString();
-
+            return dt.ToString("dd/MM/yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
         }
         public static bool gCheckUserRole(long iduser, ref String[] roles)
         {
