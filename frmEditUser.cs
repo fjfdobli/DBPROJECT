@@ -238,7 +238,7 @@ namespace DBPROJECT
             if (Globals.glOpenSqlConn())
             {
                 String qrystr = "update users set photo=null where id =" +
-                    Globals.gIdUser.ToString();
+                    this.idUser.ToString();
 
                 SqlCommand cmd = new SqlCommand(qrystr, Globals.sqlconn);
 
