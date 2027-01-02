@@ -95,8 +95,9 @@ namespace DBPROJECT
         {
             if (Globals.glOpenSqlConn())
             {
-                String qrystr = "Select isnull(photoCustomer,'') as photo from dbo.customers where idCustomer=" + this.idCustomer.ToString();
+                String qrystr = "Select isnull(photoCustomer,'') as photo from dbo.customers where idCustomer=@id";
                 SqlCommand cmd = new SqlCommand(qrystr, Globals.sqlconn);
+                cmd.Parameters.AddWithValue("@id", this.idCustomer);
 
                 SqlDataAdapter UserAdapter = new SqlDataAdapter(cmd);
 
@@ -174,10 +175,10 @@ namespace DBPROJECT
 
             if (Globals.glOpenSqlConn())
             {
-                String qrystr = "update customers set photoCustomer=@img where idCustomer =" +
-                    this.idCustomer.ToString();
+                String qrystr = "update customers set photoCustomer=@img where idCustomer=@id";
 
                 SqlCommand cmd = new SqlCommand(qrystr, Globals.sqlconn);
+                cmd.Parameters.AddWithValue("@id", this.idCustomer);
 
                 cmd.Parameters.Add("@img", SqlDbType.Image); //MySqlDbType.Blob
                 cmd.Parameters["@img"].Value = img;
@@ -205,10 +206,10 @@ namespace DBPROJECT
         {
             if (Globals.glOpenSqlConn())
             {
-                String qrystr = "update customers set photoCustomer=null where idCustomer =" +
-                    this.idCustomer.ToString();
+                String qrystr = "update customers set photoCustomer=null where idCustomer=@id";
 
                 SqlCommand cmd = new SqlCommand(qrystr, Globals.sqlconn);
+                cmd.Parameters.AddWithValue("@id", this.idCustomer);
 
                 if (cmd.ExecuteNonQuery() == 1)
                 {
