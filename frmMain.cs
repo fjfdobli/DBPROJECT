@@ -36,8 +36,6 @@ namespace DBPROJECT
 
         private void frmMain_Load(object sender, EventArgs e)
         {
-            bool mustchangepwd = false;
-
             Globals.glInitializeVariables();
             this.fm = new frmLogin();
 

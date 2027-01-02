@@ -103,14 +103,8 @@ namespace DBPROJECT
 
         private void dgvMain_UserDeletingRow(object sender, DataGridViewRowCancelEventArgs e)
         {
-            int iduser;
-
             DataGridViewRow row = this.dgvMain.CurrentRow;
             String name = row.Cells["loginname"].Value.ToString().Trim();
-                bool cancel = true;
-
-            DataGridViewRow rw = this.dgvMain.CurrentRow;
-            String n = rw.Cells["loginname"].Value.ToString().Trim();
 
             if (row.Cells[idcolumn].Value != DBNull.Value &&
                 csMessageBox.Show("Delete the user:" + name, "Please confirm.",
